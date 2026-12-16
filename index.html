@@ -302,19 +302,23 @@
 </head>
 <body>
 
-<h1>BAV — try the hard split</h1>
-<p class="sub">Not another tracker. Two pots: rent-safe money and spending money. The demo declines anything that would empty the spending pot early. No real money, no bank details.</p>
-<p class="sub" id="conn-status" style="font-weight:600; margin-top:-14px;"></p>
-<p class="sub feedback-line" style="margin-top:-12px;">Early demo. <a href="about/index.html#feedback">Give feedback</a> · <a href="about/index.html#tester">Join the tester list</a></p>
+<header>
+  <h1>BAV — try the hard split</h1>
+  <p class="sub">Not another tracker. Two pots: rent-safe money and spending money. The demo declines anything that would empty the spending pot early. No real money, no bank details.</p>
+  <p class="sub" id="conn-status" style="font-weight:600; margin-top:-14px;"></p>
+  <p class="sub feedback-line" style="margin-top:-12px;">Early demo. <a href="about/index.html#feedback">Give feedback</a> · <a href="about/index.html#tester">Join the tester list</a></p>
+</header>
 
-<div id="intro-guide" style="max-width:420px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:22px; font-size:13px; line-height:1.55; color:var(--text);">
-  <div style="font-weight:600; margin-bottom:8px; color:var(--teal);">How to feel the point in 2 minutes</div>
+<main>
+
+<div id="intro-guide" style="max-width:420px; background:var(--panel); border:1px solid var(--teal); border-radius:12px; padding:16px 18px; margin-bottom:22px; font-size:13px; line-height:1.55; color:var(--text);">
+  <div style="font-weight:600; margin-bottom:8px; color:var(--teal);">Try this in under a minute</div>
   <ol style="margin:0; padding-left:18px; color:var(--sub);">
-    <li style="margin-bottom:6px;">Set your <b style="color:var(--text)">next loan date</b> (or keep the example) on the Wallet Card.</li>
-    <li style="margin-bottom:6px;">Switch to <b style="color:var(--text)">Till</b>, scan a big discretionary item (headphones, trainers, night out), request payment.</li>
-    <li style="margin-bottom:6px;">On the Wallet Card, try to pay — watch the warning or the automatic decline.</li>
+    <li style="margin-bottom:6px;"><b style="color:var(--text)">Rent-safe pot</b> (teal) — protected for rent and essentials.</li>
+    <li style="margin-bottom:6px;"><b style="color:var(--text)">Spending pot</b> (amber) — capped. Anything that would empty it early gets declined.</li>
+    <li style="margin-bottom:6px;">Switch to <b style="color:var(--text)">Till</b> and try a large item (trainers or headphones). Watch what happens.</li>
   </ol>
-  <p style="margin:10px 0 0; color:var(--sub); font-size:12px;">One device is enough: toggle Wallet Card ↔ Till at the top. Two devices (laptop + phone) give the live handoff.</p>
+  <button type="button" onclick="document.getElementById('intro-guide').style.display='none'" style="margin-top:10px; background:none; border:1px solid var(--line); color:var(--sub); padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer;">Got it</button>
 </div>
 
 <div id="setup-banner" style="display:none; max-width:420px; background:rgba(217,105,95,.08); border:1px solid rgba(217,105,95,.4); border-radius:10px; padding:14px 16px; margin-bottom:20px; font-size:12.5px; color:var(--text); line-height:1.6;">
@@ -345,13 +349,13 @@
   </div>
 </details>
 
-<div class="mode-toggle">
+<nav class="mode-toggle" aria-label="Demo modes">
   <button class="mode-btn active" id="btn-mode-card" onclick="setMode('card')">Wallet Card</button>
   <button class="mode-btn" id="btn-mode-till" onclick="setMode('till')">Till</button>
-</div>
+</nav>
 
 <!-- ================= CARD VIEW ================= -->
-<div class="view active" id="view-card">
+<section class="view active" id="view-card" aria-label="Wallet card view">
 
   <div class="frozen-overlay" id="frozen-overlay">
     <div class="ficon">🔒</div>
@@ -480,12 +484,21 @@
       <button type="button" class="ss-btn ghost" id="ss-dismiss-card" onclick="dismissSummary()">Keep trying</button>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ================= TILL VIEW ================= -->
-<div class="view" id="view-till" style="max-width:480px;">
+<section class="view" id="view-till" style="max-width:480px;" aria-label="Retail till view">
   <div class="till-h">Retail counter</div>
-  <div class="till-sub">Scan items, then request payment. To feel the point: add a large spending-money item (headphones, trainers) and watch what happens when it exceeds the pot.</div>
+  <div class="till-sub">Scan items, then request payment. Try a large spending item to see the hard stop.</div>
+
+  <div style="margin-bottom:16px;">
+    <div class="cat-label" style="margin-bottom:8px;">Quick baskets</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button type="button" onclick="loadPreset('weekly')" style="background:var(--panel); border:1px solid var(--line); color:var(--text); padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;">Weekly shop</button>
+      <button type="button" onclick="loadPreset('night')" style="background:var(--panel); border:1px solid var(--line); color:var(--text); padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;">Night out</button>
+      <button type="button" onclick="loadPreset('trainers')" style="background:var(--panel); border:1px solid var(--line); color:var(--text); padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;">Trainers + coffee</button>
+    </div>
+  </div>
 
   <div class="frozen-banner" id="till-frozen-banner">This card is currently frozen after repeated declines. The student needs to unlock it on their phone before another payment can be requested.</div>
 
@@ -535,12 +548,17 @@
       </div>
     </div>
     <div class="ss-full">
-      <div class="k">Until next payment</div>
-      <div class="v" id="ss-days-till">Set a next loan date on the Wallet Card</div>
+      <div class="k">Protected for rent & essentials</div>
+      <div class="v" id="ss-protected">£0.00</div>
     </div>
-    <p class="ss-prompt">Would this hard split have changed how you spent last term?</p>
-    <div class="ss-actions">
-      <a class="ss-btn" href="about/index.html#feedback">Give 1-minute feedback</a>
+    <p class="ss-prompt">Did the hard stop make sense?</p>
+    <div class="ss-actions" id="feedback-buttons">
+      <button type="button" class="ss-btn" onclick="recordFeedback('yes')">Yes</button>
+      <button type="button" class="ss-btn ghost" onclick="recordFeedback('somewhat')">Somewhat</button>
+      <button type="button" class="ss-btn ghost" onclick="recordFeedback('no')">No</button>
+    </div>
+    <div id="feedback-thanks" style="display:none; margin-top:10px; font-size:13px; color:var(--teal);">Thanks — noted.</div>
+    <div class="ss-actions" style="margin-top:10px;">
       <button type="button" class="ss-btn ghost" onclick="dismissSummary()">Keep trying</button>
     </div>
   </div>
@@ -548,7 +566,13 @@
   <div class="terminal" id="terminal"><span class="sys">System online. Scan items to begin.</span></div>
 
   <button class="reset-btn" onclick="resetLedger()">Reset this demo session</button>
-</div>
+</section>
+
+</main>
+
+<footer style="margin-top:40px; text-align:center; font-size:12px; color:var(--sub);">
+  <p>BAV demo · No real money · For student feedback only</p>
+</footer>
 
 <script>
 /* QR Code Generator for JavaScript. Copyright (c) 2009 Kazuhiko Arase. Licensed under the MIT license:
@@ -740,7 +764,7 @@ function freezeTone(){
 
 // ---------- storage (Firebase Realtime Database) ----------
 // PASTE YOUR FIREBASE DATABASE URL BELOW — see setup steps. No trailing slash.
-const FIREBASE_URL = "https://bav-demo2uk-default-rtdb.europe-west1.firebasedatabase.app";
+const FIREBASE_URL = "https://bav-demo-default-rtdb.firebaseio.com";
 
 const FIREBASE_CONFIGURED = !FIREBASE_URL.includes("REPLACE-ME");
 // ---- Sessions: every visit gets its own ledger, found by a short code in the URL (#s=CODE) ----
@@ -804,14 +828,9 @@ function writeLocalState(state){
   memoryState = state;
 }
 
-let writeSeq = 0;      // bumps on every local save, so stale poll results can be discarded
-let writesPending = 0; // saves currently in flight
-
 async function getState(){
-  // Offline / unconfigured: memory is the source of truth
-  if(memoryState && (!FIREBASE_CONFIGURED || offlineMode)) return mergeState(memoryState);
-  // Online: a save is in flight, so keep what we have rather than risk a stale read
-  if(memoryState && writesPending > 0) return mergeState(memoryState);
+  // Prefer in-memory so 2s polls never wipe a payment just made offline
+  if(memoryState) return mergeState(memoryState);
 
   if(!FIREBASE_CONFIGURED || offlineMode){
     const local = readLocalState();
@@ -823,14 +842,10 @@ async function getState(){
   }
 
   try{
-    const seqAtStart = writeSeq;
-    const res = await fetch(DB_PATH, { cache: 'no-store' });
+    const res = await fetch(DB_PATH);
     if(!res.ok) throw new Error('bad response');
     const data = await res.json();
     setConnStatus(true);
-    // A local save happened while this read was in flight: our copy is newer, so ignore the read
-    if(memoryState && (writeSeq !== seqAtStart || writesPending > 0)) return mergeState(memoryState);
-    if(data === null && memoryState){ return mergeState(memoryState); }
     if(data === null){
       const fresh = mergeState({});
       await saveState(fresh);
@@ -858,14 +873,12 @@ async function saveState(state){
   state.last_active = now;
   memoryState = state;
   writeLocalState(state);
-  writeSeq++;
 
   if(!FIREBASE_CONFIGURED || offlineMode){
     setConnStatus(false, true);
     return;
   }
 
-  writesPending++;
   try{
     const res = await fetch(DB_PATH, {
       method: 'PUT',
@@ -883,8 +896,6 @@ async function saveState(state){
       saveState._offlineLogged = true;
       log('Working offline on this device. Multi-device pairing needs a connection.', false, false, true);
     }
-  } finally {
-    writesPending = Math.max(0, writesPending - 1);
   }
 }
 
@@ -1060,7 +1071,7 @@ async function finalizePayment(state, pp){
   } else {
     let reason = [];
     if(!essOk) reason.push('essential balance too low');
-    if(!discOk) reason.push(!discCapOk ? 'exceeds discretionary cap' : 'discretionary balance too low');
+    if(!discOk) reason.push(!discCapOk ? 'would empty spending pot early' : 'spending pot too low');
     state.last_tx = { approved: false, items: pp.items.map(i => ({ name: i.name, amount: i.price })), reason: reason.join(', ') };
     state.tx_count = (state.tx_count || 0) + 1;
     state.summary_dismissed = false;
@@ -1077,7 +1088,7 @@ async function finalizePayment(state, pp){
     } else {
       await saveState(state);
       payDeclineTone();
-      log(`DECLINED — ${reason.join(', ')} (${state.decline_streak}/3 declines before auto-freeze)`, true);
+      log(`DECLINED — ${reason.join(', ')}. Spending pot protected.`, true);
     }
   }
 
@@ -1201,24 +1212,46 @@ function updateSessionSummary(state){
 
   const ess = fmt(state.essential_balance_pence);
   const disc = fmt(state.discretionary_balance_pence);
-  const daysLine = buildDaysLine(state);
+  const protectedAmt = fmt(state.essential_balance_pence);
 
   document.getElementById('ss-ess').textContent = ess;
   document.getElementById('ss-disc').textContent = disc;
-  document.getElementById('ss-days').textContent = daysLine;
   document.getElementById('ss-ess-till').textContent = ess;
   document.getElementById('ss-disc-till').textContent = disc;
-  document.getElementById('ss-days-till').textContent = daysLine;
+  const protectedEl = document.getElementById('ss-protected');
+  if(protectedEl) protectedEl.textContent = protectedAmt;
 
-  // Prompt varies slightly after a decline vs only approvals
   const promptEl = document.getElementById('ss-prompt');
   if(promptEl){
     if(state.last_tx && state.last_tx.approved === false){
-      promptEl.textContent = 'That decline is the point. Would a hard split like this have changed how you spent last term?';
+      promptEl.textContent = 'That decline is the point. Did the hard stop make sense?';
     } else {
-      promptEl.textContent = 'Essentials still protected. Would this hard split have changed how you spent last term?';
+      promptEl.textContent = 'Essentials still protected. Did the hard stop make sense?';
     }
   }
+}
+
+function loadPreset(type){
+  clearBasket();
+  if(type === 'weekly'){
+    scanItem({name:'Weekly shop (groceries)', price:2850, wallet:'essential'});
+    scanItem({name:'Bus pass top-up', price:1200, wallet:'essential'});
+  } else if(type === 'night'){
+    scanItem({name:'Night out (drinks + entry)', price:3200, wallet:'discretionary'});
+    scanItem({name:'Late food', price:850, wallet:'discretionary'});
+  } else if(type === 'trainers'){
+    scanItem({name:'Trainers', price:4500, wallet:'discretionary'});
+    scanItem({name:'Takeaway coffee', price:320, wallet:'discretionary'});
+  }
+}
+
+function recordFeedback(answer){
+  const buttons = document.getElementById('feedback-buttons');
+  const thanks = document.getElementById('feedback-thanks');
+  if(buttons) buttons.style.display = 'none';
+  if(thanks) thanks.style.display = 'block';
+  // Optional: could send to Firebase here. For now just local.
+  console.log('Feedback recorded:', answer);
 }
 
 // ---------- render ----------
